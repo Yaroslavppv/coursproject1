@@ -17,6 +17,11 @@ views_logger = logging.getLogger("views_logger")
 
 
 def home_page_display(date: str):
+    """
+    Функция вывовдит ответ с главной страницы по определенной дате
+    :param date: дата
+    :return: ответ с главной страницы
+    """
     new_json = {
         "greeting": src.utils.greating(),
         "cards": src.utils.get_card_consumption(date),
