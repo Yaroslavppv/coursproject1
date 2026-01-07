@@ -18,6 +18,13 @@ services_logger = logging.getLogger("services_logger")
 
 
 def investment_bank(month: str, transactions: list[dict[str, any]], limit: int) -> float:
+    """
+    Функция инвесткопилки
+    :param month: месяц
+    :param transactions: список транзакций
+    :param limit: лимит для инвесткопилки (10,50,100)
+    :return: возвращает итоговую сумму накопления
+    """
     try:
         date = datetime.strptime(month, "%Y-%m")
     except ValueError:

@@ -26,6 +26,10 @@ utils_logger = logging.getLogger("utils_logger")
 
 
 def greating():
+    """
+    Функция выдает приветствие пользователю в зависисмости от времени
+    :return: Возвращает приветствие
+    """
     now_time = int(datetime.now().strftime("%H"))
     if 6 <= now_time < 12:
         utils_logger.info("Функция успешно отработала")
@@ -42,6 +46,11 @@ def greating():
 
 
 def get_card_consumption(end_date: str):
+    """
+    Функция получает информацию по карте
+    :param end_date: конечноая дата поиска (1 месяц)
+    :return: возврщает информацию о карте, траты и кэшбэк
+    """
     if not isinstance(end_date, str):
         utils_logger.error(
             "Файл должен быть указан в формате строки! " "Будет использовано значение по умолчанию: 31.01.2018"
@@ -76,6 +85,11 @@ def get_card_consumption(end_date: str):
 
 
 def get_top_transactions(end_date: str):
+    """
+    Функция выводит топ 5 транзакций за время (1 месяц)
+    :param end_date: последняя дата месяца
+    :return: возвращает топ 5 трат за месяц
+    """
     if not isinstance(end_date, str):
         utils_logger.error(
             "Файл должен быть указан в формате строки! " "Будет использовано значение по умолчанию: 31.01.2018"
@@ -111,6 +125,10 @@ def get_top_transactions(end_date: str):
 
 
 def get_currency_rates():
+    """
+    Функция возвращает курс валют
+    :return: возвращение курса валют и их цены
+    """
     with open(file_operations_json, "r", encoding="utf-8") as f:
         data_operations = json.load(f)
 
@@ -141,6 +159,10 @@ def get_currency_rates():
 
 
 def get_stocks_price():
+    """
+    Функция возвращает цену и список заданных акций
+    :return: вовращает цену и список акций
+    """
     with open(file_operations_json, "r", encoding="utf-8") as f:
         data_operations = json.load(f)
 
@@ -166,6 +188,11 @@ def get_stocks_price():
 
 
 def get_transactions(file: str):
+    """
+    Функция получает транзакции из файла
+    :param file: файл для работы
+    :return: Ворврпащает список транзакций
+    """
     if not isinstance(file, str):
         utils_logger.error("Файл должен быть указан в формате строки!")
         raise ValueError("Файл должен быть указан в формате строки!")
