@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 from unittest.mock import MagicMock, mock_open, patch
 
 import pandas as pd
@@ -517,3 +518,39 @@ def test_get_stocks_price():
                     assert mock_open_file.called
                     assert mock_get.call_count == 5
                     assert mock_sleep.call_count == 5
+
+
+test_file_operations = Path(__file__).parent.parent / "data" / "operations.xlsx"
+
+
+@pytest.mark.parametrize(
+    "test_file, test_data_operations, test_exception, mock_data",
+    [
+        (1, "Файл должен быть указан в формате строки!", ValueError, None),
+        (
+            str(test_file_operations),
+            [
+                {"Дата операции": "04.01.2018 14:05:08", "Дата платежа": "06.01.2018"},
+                {"Дата операции": "03.01.2018 15:03:35", "Дата платежа": "04.01.2018"},
+                {"Дата операции": "03.01.2018 14:55:21", "Дата платежа": "05.01.2018"},
+            ],
+            None,
+            [
+                {"Дата операции": "04.01.2018 14:05:08", "Дата платежа": "06.01.2018"},
+                {"Дата операции": "03.01.2018 15:03:35", "Дата платежа": "04.01.2018"},
+                {"Дата операции": "03.01.2018 14:55:21", "Дата платежа": "05.01.2018"},
+            ],
+        ),
+    ],
+)
+def test_get_transactions(test_file, test_data_operations, test_exception, mock_data):
+    if test_exception is not None:
+        with pytest.raises(test_exception) as exc_info:
+            src.utils.get_transactions(test_file)
+        assert str(exc_info.value) == test_data_operations
+    else:
+        mock_dataframe = pd.DataFrame(mock_data)
+        with patch("pandas.read_excel", return_value=mock_dataframe) as mock_read:
+            result = src.utils.get_transactions(test_file)
+            assert result == test_data_operations
+            assert mock_read.called
