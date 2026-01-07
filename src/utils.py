@@ -10,7 +10,6 @@ import requests
 from dotenv import load_dotenv
 
 file_operations = Path(__file__).parent.parent / "data" / "operations.xlsx"
-test_oper = Path(__file__).parent.parent / "data" / "test_operations.xlsx"
 file_operations_json = Path(__file__).parent.parent / "data" / "user_settings.json"
 log_file = Path(__file__).parent.parent / "logs" / "utils_logger.log"
 
