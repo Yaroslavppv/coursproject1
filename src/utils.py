@@ -10,6 +10,7 @@ import requests
 from dotenv import load_dotenv
 
 file_operations = Path(__file__).parent.parent / "data" / "operations.xlsx"
+test_operations = Path(__file__).parent.parent / "data" / "test_operations.xlsx"
 file_operations_json = Path(__file__).parent.parent / "data" / "user_settings.json"
 log_file = Path(__file__).parent.parent / "logs" / "utils_logger.log"
 
@@ -162,3 +163,11 @@ def get_stocks_price():
 
     utils_logger.info("Функция успешно отработала")
     return new_stocks_list
+
+
+def get_transactions(file: str):
+    if not isinstance(file, str):
+        utils_logger.error("Файл должен быть указан в формате строки!")
+        raise ValueError("Файл должен быть указан в формате строки!")
+    data_operations = pd.read_excel(file)
+    return data_operations.to_dict("records")
