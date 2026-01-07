@@ -11,6 +11,7 @@ def write_report(filename: str = file_operations):
     :param filename: файл для записи (по умолчанию - reports/reports.json
     :return: записывает отчет
     """
+
     def decorator(function: Callable) -> Callable:
         @functools.wraps(function)
         def wrapper(*args: Any, **kwargs: Any) -> Any:

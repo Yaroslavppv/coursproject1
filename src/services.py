@@ -3,7 +3,6 @@ import math
 from datetime import datetime
 from pathlib import Path
 
-file_operations = Path(__file__).parent.parent / "data" / "operations.xlsx"
 log_file = Path(__file__).parent.parent / "logs" / "services_logger.log"
 
 logging.basicConfig(

@@ -6,10 +6,8 @@ from typing import Optional
 import pandas as pd
 from dateutil.relativedelta import relativedelta
 
-import src.utils
 from src.decorators import write_report
 
-file_operations = Path(__file__).parent.parent / "data" / "operations.xlsx"
 log_file = Path(__file__).parent.parent / "logs" / "reports_logger.log"
 
 logging.basicConfig(
@@ -53,7 +51,3 @@ def spending_by_category(transactions: pd.DataFrame, category: str, date: Option
     df = pd.DataFrame(new_list)
     reports_logger.info("Функция успешно отработала")
     return df
-
-
-if __name__ == "__main__":
-    print(spending_by_category(src.utils.get_transactions(str(file_operations)), "Супермаркеты", "2019-01"))
